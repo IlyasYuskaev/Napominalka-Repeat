@@ -6,7 +6,7 @@
 
 Find the next or previous occurrence in local time, even when the clocks change.
 
-[Quick start](#quick-start) · [Rules](#rules) · [Time zones](#time-zones) · [Tests](#tests)
+[Quick start](#quick-start) · [Examples](#integration-examples) · [RuStore](#android-app-on-rustore) · [Rules](#rules) · [Time zones](#time-zones) · [Tests](#tests)
 
 <img src="images/photo-reminders.png" width="32%" alt="Adding a shopping list photo and seeing it when the alarm rings"> <img src="images/all-reminders.png" width="32%" alt="Active and completed reminders"> <img src="images/bullfinches.png" width="32%" alt="Bullfinch themes for day and night">
 
@@ -39,6 +39,27 @@ fun main() {
 ```
 
 Daylight saving time starts that weekend. The next reminder still falls at 09:00 on Monday because the rule counts calendar days.
+
+## Integration examples
+
+[Run both examples](examples/Examples.kt) with `gradle runExamples` on JDK 21. Each function returns a UTC instant that your app can pass to its notification scheduler.
+
+| When to call | Function | Expected result in Berlin |
+| --- | --- | --- |
+| After a Monday, Wednesday or Friday alarm fires | `nextAlarm` | Friday, March 27, 2026 at 09:00 leads to Monday at 09:00, even across the spring clock change. |
+| When the app restarts after several missed alarms | `catchUp` | An every-third-day reminder starting March 27 returns April 2 on April 3. A second restart returns `null` after you save the handled instant. |
+
+The search includes the supplied millisecond. Advance by one millisecond after delivery to avoid scheduling the same alarm again. Keep the original anchor when restoring a schedule.
+
+## Android app on RuStore
+
+[Napominalka on RuStore](https://www.rustore.ru/catalog/app/ru.ilyas.napominalka) · Public listing checked December 31, 2026
+
+| Downloads (store range) | Average rating | Ratings |
+| --- | --- | --- |
+| Up to 1,000 | 5.0 / 5 | 5 |
+
+These figures describe the Android app. RuStore reports a download range. The figures do not measure adoption of the standalone Kotlin module.
 
 ## Rules
 
@@ -74,5 +95,5 @@ The checks cover inclusive boundaries, weekday selection, intervals, leap days, 
 
 ## License
 
-The [MIT license](LICENSE) covers the scheduling module, documentation, build scripts and tests.
+The [MIT license](LICENSE) covers the scheduling module, documentation, build scripts, examples and tests.
 The Android app, artwork and images remain proprietary. The images illustrate how the app uses reminders.

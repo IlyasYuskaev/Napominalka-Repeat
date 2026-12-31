@@ -7,3 +7,12 @@ val verifySchedule by tasks.registering(JavaExec::class) {
     mainClass.set("CheckKt")
 }
 tasks.check { dependsOn(verifySchedule) }
+
+version = "1.0.0"
+kotlin.sourceSets.named("test") { kotlin.srcDir("examples") }
+val runExamples by tasks.registering(JavaExec::class) {
+    dependsOn(tasks.testClasses)
+    classpath = sourceSets["test"].runtimeClasspath
+    mainClass.set("ExamplesKt")
+}
+tasks.check { dependsOn(runExamples) }
