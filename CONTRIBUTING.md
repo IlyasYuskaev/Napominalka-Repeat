@@ -1,6 +1,6 @@
 # Contributing
 
-Start with [the calendar playground](https://ilyasyuskaev.github.io/Napominalka-Repeat/) and the [API contract](API.md). Use synthetic examples. Keep personal reminders, signing keys, build output and screenshots containing account details out of reports and commits.
+Start with [the calendar playground](https://napominalka-repeat.vercel.app/) and the [API contract](API.md). Use synthetic examples. Keep personal reminders, signing keys, build output and screenshots containing account details out of reports and commits.
 
 ## Report a scheduling issue
 
