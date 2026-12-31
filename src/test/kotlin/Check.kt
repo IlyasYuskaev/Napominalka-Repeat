@@ -21,5 +21,22 @@ fun main() {
     check(runCatching { RepeatSchedule.onDays(8) }.isFailure)
     check(runCatching { RepeatSchedule.every(0) }.isFailure)
     check(runCatching { RepeatSchedule.every(366) }.isFailure)
-    println("13 checks passed")
+
+    val monthly = RepeatSchedule.monthly()
+    val january = dt("2026-01-30")
+    check(monthly.dateAtOrAfter(january, ms("2026-01-30") + 1, zone) == dt("2026-02-28"))
+    check(monthly.dateAtOrAfter(january, ms("2026-02-28") + 1, zone) == dt("2026-03-30"))
+    check(monthly.latestDate(january, ms("2026-03-30") - 1, zone) == dt("2026-02-28"))
+    check(monthly.latestDate(january, ms("2026-02-28"), zone) == dt("2026-02-28"))
+    check(monthly.dateAtOrAfter(dt("2024-01-31"), ms("2024-02-01"), zone) == dt("2024-02-29"))
+    check(monthly.dateAtOrAfter(dt("2026-12-31"), ms("2027-01-01"), zone) == dt("2027-01-31"))
+
+    val end = RepeatSchedule.lastDayOfMonth()
+    check(end.latestDate(january, ms("2026-01-31") - 1, zone) == null)
+    check(end.dateAtOrAfter(january, ms("2025-12-31"), zone) == dt("2026-01-31"))
+    check(end.dateAtOrAfter(january, ms("2026-02-28") + 1, zone) == dt("2026-03-31"))
+    check(end.latestDate(january, ms("2026-05-01"), zone) == dt("2026-04-30"))
+    check(end.dateAtOrAfter(dt("2024-02-29"), ms("2024-02-29"), zone) == dt("2024-02-29"))
+    check(end.dateAtOrAfter(january, ms("9999-12-31") + 1, zone) == null)
+    println("25 checks passed")
 }

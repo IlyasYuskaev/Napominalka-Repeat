@@ -1,18 +1,61 @@
-plugins { kotlin("jvm") version "2.2.21" }
+plugins {
+    kotlin("jvm") version "2.2.21"
+    `maven-publish`
+}
+group = "io.github.ilyasyuskaev"
+version = "1.1.0"
 repositories { mavenCentral() }
 kotlin { jvmToolchain(21) }
-val verifySchedule by tasks.registering(JavaExec::class) {
-    dependsOn(tasks.testClasses)
-    classpath = sourceSets["test"].runtimeClasspath
-    mainClass.set("CheckKt")
-}
-tasks.check { dependsOn(verifySchedule) }
-
-version = "1.0.0"
+java { withSourcesJar() }
 kotlin.sourceSets.named("test") { kotlin.srcDir("examples") }
-val runExamples by tasks.registering(JavaExec::class) {
-    dependsOn(tasks.testClasses)
-    classpath = sourceSets["test"].runtimeClasspath
-    mainClass.set("ExamplesKt")
+for ((taskName, entry) in mapOf("verifySchedule" to "CheckKt", "runExamples" to "ExamplesKt")) {
+    val run = tasks.register<JavaExec>(taskName) {
+        dependsOn(tasks.testClasses)
+        classpath = sourceSets["test"].runtimeClasspath
+        mainClass.set(entry)
+    }
+    tasks.check { dependsOn(run) }
 }
-tasks.check { dependsOn(runExamples) }
+
+val apiDocs by tasks.registering(Jar::class) {
+    archiveClassifier.set("javadoc")
+    from("API.md", "README.md", "LICENSE")
+    from("examples") { into("examples") }
+    from("src") { into("src") }
+}
+tasks.withType<Jar>().configureEach {
+    isPreserveFileTimestamps = false
+    isReproducibleFileOrder = true
+    from("LICENSE") { into("META-INF") }
+}
+publishing {
+    publications {
+        create<MavenPublication>("repeatJvm") {
+            from(components["java"])
+            artifact(apiDocs)
+            pom {
+                name.set("Napominalka Repeat")
+                description.set("Calendar recurrence rules for Kotlin/JVM with explicit time zones.")
+                url.set("https://github.com/IlyasYuskaev/Napominalka-Repeat")
+                licenses { license {
+                    name.set("MIT License")
+                    url.set("https://opensource.org/licenses/MIT")
+                } }
+                developers { developer {
+                    id.set("IlyasYuskaev")
+                    name.set("Ilyas Yuskaev")
+                    url.set("https://github.com/IlyasYuskaev")
+                } }
+                scm {
+                    connection.set("scm:git:https://github.com/IlyasYuskaev/Napominalka-Repeat.git")
+                    developerConnection.set("scm:git:ssh://git@github.com/IlyasYuskaev/Napominalka-Repeat.git")
+                    url.set("https://github.com/IlyasYuskaev/Napominalka-Repeat")
+                }
+            }
+        }
+    }
+    repositories { maven {
+        name = "stage"
+        url = layout.buildDirectory.dir("stage").get().asFile.toURI()
+    } }
+}
