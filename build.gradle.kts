@@ -8,7 +8,10 @@ repositories { mavenCentral() }
 kotlin { jvmToolchain(21) }
 java { withSourcesJar() }
 kotlin.sourceSets.named("test") { kotlin.srcDir("examples") }
-for ((taskName, entry) in mapOf("verifySchedule" to "CheckKt", "runExamples" to "ExamplesKt")) {
+dependencies { testImplementation("junit:junit:4.13.2") }
+run {
+    val taskName = "runExamples"
+    val entry = "ExamplesKt"
     val run = tasks.register<JavaExec>(taskName) {
         dependsOn(tasks.testClasses)
         classpath = sourceSets["test"].runtimeClasspath
@@ -21,7 +24,7 @@ val apiDocs by tasks.registering(Jar::class) {
     archiveClassifier.set("javadoc")
     from("API.md", "README.md", "LICENSE")
     from("examples") { into("examples") }
-    from("src") { into("src") }
+    from("src/main") { into("src/main") }
 }
 tasks.withType<Jar>().configureEach {
     isPreserveFileTimestamps = false

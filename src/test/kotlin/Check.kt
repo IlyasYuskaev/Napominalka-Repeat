@@ -2,7 +2,11 @@ import io.github.ilyasyuskaev.repeat.RepeatSchedule
 import java.time.LocalDateTime
 import java.time.ZoneId
 
-fun main() {
+class ScheduleTest {
+    @org.junit.Test fun calendarChecks() = verifyCalendar()
+}
+
+fun verifyCalendar() {
     val zone = ZoneId.of("Europe/Berlin")
     fun dt(day: String) = LocalDateTime.parse(day + "T09:00")
     fun ms(day: String) = dt(day).atZone(zone).toInstant().toEpochMilli()

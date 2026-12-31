@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repeat · Napominalka calendar playground</title>
+  <meta name="description" content="Try seven calendar rules, preview matching dates and copy Kotlin code for Napominalka Repeat.">
+  <link rel="stylesheet" href="style.css">
+  <script src="playground.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="4" width="30" height="27" rx="7" fill="#ce4029"/><path d="M9 2v6M23 2v6M8 15h14l-3-3M24 21H10l3 3" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Napominalka <span>/</span> Repeat</a>
+  <nav><a href="https://github.com/IlyasYuskaev/Napominalka-Repeat">GitHub ↗</a><a class="solid" href="https://github.com/IlyasYuskaev/Napominalka-Repeat/releases/latest">Latest release ↓</a></nav>
+</header>
+<main>
+  <div class="intro">
+    <p class="label">Kotlin / JVM &nbsp; · &nbsp; Calendar playground</p>
+    <h1>When does it <em>repeat?</em></h1>
+    <p>Pick a schedule, preview the dates and copy the Kotlin code.</p>
+    <svg class="bird" viewBox="0 0 240 134" aria-hidden="true">
+      <g stroke="#273449" stroke-width="3" fill="none" stroke-linecap="round">
+        <path d="M8 124 Q104 119 229 100 M65 121 Q44 113 35 97 M183 107 Q203 95 209 81 M103 92l-4 24 -7 4 M121 96l-6 18 -5 4"/>
+      </g>
+      <path d="M138 65l69 30 -47 -5 20 9 -58 -6" fill="#192535"/>
+      <ellipse cx="107" cy="70" rx="51" ry="39" fill="#e84e31" transform="rotate(19 107 70)"/>
+      <path d="M95 37Q129 24 157 64l23 24q-78-3-85-51" fill="#8a9da8"/>
+      <path d="M119 51q23 8 49 28l11 10q-66-1-60-38" fill="#243246"/>
+      <path d="M126 65l24 5 -13 2Z" fill="white"/>
+      <path d="M54 56Q53 9 89 17q17 3 24 20Q72 30 69 65Z" fill="#162339"/>
+      <path d="M56 41l-18 9 19 3" fill="#162339"/><circle cx="70" cy="38" r="3" fill="white"/>
+      <g fill="#cf3f28"><circle cx="32" cy="95" r="6"/><circle cx="46" cy="94" r="5"/><circle cx="206" cy="81" r="5"/><circle cx="217" cy="88" r="6"/></g>
+    </svg>
+  </div>
+  <section class="sheet" aria-label="Schedule builder">
+    <div class="controls">
+      <h2>Schedule</h2>
+      <label for="rule">Repeat</label>
+      <select id="rule">
+        <option value="daily">Every day</option>
+        <option value="weekdays">Weekdays</option>
+        <option value="weekly">Weekly</option>
+        <option value="custom" selected>Selected days</option>
+        <option value="interval">Every few days</option>
+        <option value="monthly">Monthly</option>
+        <option value="lastDayOfMonth">Last day of the month</option>
+      </select>
+      <div id="custom"><p id="on">Repeat on</p><div role="group" aria-labelledby="on" id="days"></div></div>
+      <div id="interval" hidden><label for="gap">Interval in days (1–365)</label><input type="number" id="gap" min="1" max="365" required value="3"></div>
+      <label for="start">Start date</label><input type="date" min="0001-01-01" max="9999-12-31" required id="start">
+      <p id="hint" role="status"></p>
+    </div>
+    <div class="preview">
+      <div class="row"><h2 id="month" aria-live="polite"></h2><div class="arrows">
+        <button id="prev" aria-label="Previous month">‹</button><button id="next" aria-label="Next month">›</button>
+      </div></div>
+      <div id="week" class="grid"></div><div id="dates" class="grid"></div>
+      <div class="legend"><span><i></i> Repeat date</span><span><i></i> Start date</span><strong id="count" aria-live="polite"></strong></div>
+    </div>
+  </section>
+  <section class="code">
+    <div class="row"><h2> Kotlin <span>· 09:00 local time</span></h2><button id="copy" aria-live="polite">Copy code</button></div>
+    <pre><code id="snippet"></code></pre>
+  </section>
+  <footer>Dates are previewed in JavaScript. The Kotlin example uses your system time zone. <a href="https://github.com/IlyasYuskaev/Napominalka-Repeat#time-zones">Time zone guide ↗</a></footer>
+</main>
+</body>
+</html>
