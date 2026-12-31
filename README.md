@@ -2,6 +2,13 @@
 
 # Napominalka · Repeat
 
+[![Calendar tests](https://github.com/IlyasYuskaev/Napominalka-Repeat/actions/workflows/check.yml/badge.svg)](https://github.com/IlyasYuskaev/Napominalka-Repeat/actions/workflows/check.yml)
+[![Android demo](https://github.com/IlyasYuskaev/Napominalka-Repeat/actions/workflows/android.yml/badge.svg)](https://github.com/IlyasYuskaev/Napominalka-Repeat/actions/workflows/android.yml)
+[![Release](https://img.shields.io/github/v/release/IlyasYuskaev/Napominalka-Repeat)](https://github.com/IlyasYuskaev/Napominalka-Repeat/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-08766b)](LICENSE)
+
+**[Try the calendar](https://ilyasyuskaev.github.io/Napominalka-Repeat/) · [Android demo](demo/) · [API reference](API.md) · [Changelog](CHANGELOG.md) · [Contribute](CONTRIBUTING.md)**
+
 **Calendar-based reminders for Kotlin/JVM**
 
 Find the next or previous occurrence in local time, even when the clocks change.
@@ -15,6 +22,26 @@ Find the next or previous occurrence in local time, even when the clocks change.
 </div>
 
 ## Quick start
+
+### Install with Gradle
+
+Use JDK 21 and Kotlin 2.2.21. This Maven repository is hosted on GitHub Pages. Restrict it to the library coordinate:
+
+```kotlin
+repositories {
+    mavenCentral()
+    maven("https://ilyasyuskaev.github.io/Napominalka-Repeat/maven/") {
+        content { includeModule("io.github.ilyasyuskaev", "napominalka-repeat") }
+    }
+}
+dependencies {
+    implementation("io.github.ilyasyuskaev:napominalka-repeat:1.1.0")
+}
+```
+
+For a source-only integration, follow the instructions below. The Android demo compiles the same Kotlin file directly.
+
+### First reminder
 
 Repeat is the scheduling logic from Napominalka, packaged as a standalone Kotlin file.
 Copy [RepeatSchedule.kt](src/main/kotlin/RepeatSchedule.kt) into a Kotlin 2.2.21 project with `java.time` support.
@@ -65,6 +92,8 @@ These figures describe the Android app. RuStore reports a download range. The fi
 
 | Factory | Schedule |
 | --- | --- |
+| `monthly()` | Original day, clamped to the last available date in shorter months |
+| `lastDayOfMonth()` | Final calendar date of each month |
 | `daily()` | Every calendar day |
 | `weekdays()` | Monday through Friday, including public holidays |
 | `weekly()` | The same weekday as the start date |
@@ -85,7 +114,7 @@ If the local time falls in a daylight saving gap, Java shifts it forward by the 
 
 ## Tests
 
-Run the [13 checks](src/test/kotlin/Check.kt) from the repository root with JDK 21 and Gradle 8.14.3.
+Run the [25 checks](src/test/kotlin/Check.kt) from the repository root with JDK 21 and Gradle 8.14.3.
 
 ```sh
 gradle check
@@ -95,5 +124,5 @@ The checks cover inclusive boundaries, weekday selection, intervals, leap days, 
 
 ## License
 
-The [MIT license](LICENSE) covers the scheduling module, documentation, build scripts, examples and tests.
+The [MIT license](LICENSE) covers the scheduling module, documentation, build scripts, examples, demo, playground and tests.
 The Android app, artwork and images remain proprietary. The images illustrate how the app uses reminders.
