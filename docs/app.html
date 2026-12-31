@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Napominalka · Interactive app demo</title>
+  <link rel="stylesheet" href="app.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="checked" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="tune" viewBox="0 0 24 24"><path d="M2 5h8m4 0h8M2 12h4m4 0h12M2 19h11m4 0h5M14 2v6M6 9v6m11 1v6"/></symbol>
+  <symbol id="filter" viewBox="0 0 24 24"><path d="M2 5h20M6 12h12M9 19h6"/></symbol>
+  <symbol id="find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="8"/><path d="m16 16 6 6"/></symbol>
+  <symbol id="Home" viewBox="0 0 24 24"><path d="m2 11 10-9 10 9h-3v10h-5v-6h-4v6H5V11Z"/></symbol>
+  <symbol id="Work" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V4h8v3M2 13h20M12 12v3"/></symbol>
+  <symbol id="Shopping" viewBox="0 0 24 24"><path d="M4 8h16l1 13H3ZM9 11V6a3 3 0 1 1 6 0v5"/></symbol>
+</svg>
+<aside>
+  <p>NAPOMINALKA &nbsp; / &nbsp; WEB DEMO</p>
+  <h1>Try the app</h1>
+  <p>Check off a reminder or tap its title to change the details. Use the sliders to switch between Midnight and Rose.</p>
+  <p>Changes and photos stay in this tab until you reload. This preview doesn't send alerts.</p>
+  <a href="./">← Calendar playground</a>
+</aside>
+<main>
+  <header>
+    <a id="exit" href="./" aria-label="Back to playground"><svg><use href="#cross"/></svg></a>
+    <h2 id="heading">All reminders</h2>
+    <button id="theme" title="Switch theme" aria-label="Switch to Rose theme"><svg><use href="#tune"/></svg></button>
+  </header>
+  <section id="list">
+    <div class="tabs">
+      <button id="active" aria-pressed="true"><svg><use href="#clock"/></svg>Active</button>
+      <button id="done" aria-pressed="false"><svg><use href="#checked"/></svg>Completed</button>
+    </div>
+    <div class="search">
+      <label><svg><use href="#find"/></svg><input type="search" id="query" aria-label="Search reminders" placeholder="Search reminders"></label>
+      <button id="toggle" aria-label="Filter by category" aria-expanded="false"><svg><use href="#filter"/></svg></button>
+    </div>
+    <select id="category" hidden aria-label="Category filter"><option>All categories</option><option>Home</option><option>Shopping</option><option>Work</option></select>
+    <div id="items" aria-live="polite"></div>
+    <button class="primary" id="add"><span>＋</span> New reminder</button>
+  </section>
+  <form id="editor" hidden>
+    <div class="fields">
+      <label>Reminder<input type="text" id="title" required maxlength="100" placeholder="What should you remember?" pattern=".*\S.*"></label>
+      <label class="photo"><img hidden id="image" alt="Reminder attachment"><span id="attach">＋ Add a photo</span><input type="file" id="file" accept="image/*"></label>
+      <button type="button" id="remove" hidden>Remove photo</button>
+      <div class="pair"><label>Date<input type="date" id="date" required min="0001-01-01" max="9999-12-31"></label><label>Time<input type="time" id="time" required></label></div>
+      <label class="check"><input type="checkbox" id="undated">No due date</label>
+      <div class="pair"><label>Category<select id="kind"><option>Home</option><option>Work</option><option>Shopping</option></select></label>
+      <label>Repeat<select id="repeat"><option>Never</option><option>Daily</option><option>Weekdays</option><option>Weekly</option><option>Monthly</option></select></label></div>
+      <button type="button" id="delete">Delete reminder</button>
+    </div>
+    <div class="pair"><button type="button" id="cancel">All reminders</button><button class="primary" type="submit">✓ Save</button></div>
+  </form>
+</main>
+</body>
+</html>

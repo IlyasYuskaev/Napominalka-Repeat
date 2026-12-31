@@ -7,7 +7,7 @@
 [![Release](https://img.shields.io/github/v/release/IlyasYuskaev/Napominalka-Repeat)](https://github.com/IlyasYuskaev/Napominalka-Repeat/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-08766b)](LICENSE)
 
-**[Try the calendar](https://ilyasyuskaev.github.io/Napominalka-Repeat/) · [Android demo](demo/) · [API reference](API.md) · [Changelog](CHANGELOG.md) · [Contribute](CONTRIBUTING.md)**
+**[Try the reminder demo](https://ilyasyuskaev.github.io/Napominalka-Repeat/app.html) · [Try the calendar](https://ilyasyuskaev.github.io/Napominalka-Repeat/) · [Android demo](demo/) · [API reference](API.md) · [Changelog](CHANGELOG.md) · [Contribute](CONTRIBUTING.md)**
 
 **Calendar-based reminders for Kotlin/JVM**
 
@@ -21,6 +21,8 @@ Find the next or previous occurrence in local time, even when the clocks change.
 
 </div>
 
+Explore the reminder list, create a reminder and switch themes in the [browser preview](https://ilyasyuskaev.github.io/Napominalka-Repeat/app.html) or the [Android demo](demo/). Both recreate the interface independently using sample data. They do not schedule alerts. The original app remains closed source.
+
 ## Quick start
 
 ### Install with Gradle
@@ -30,7 +32,6 @@ Use JDK 21 and Kotlin 2.2.21. Version 1.1.0 is available from [Maven Central](ht
 ```kotlin
 repositories {
     mavenCentral()
-
 }
 dependencies {
     implementation("io.github.ilyasyuskaev:napominalka-repeat:1.1.0")
