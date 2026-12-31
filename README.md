@@ -25,14 +25,12 @@ Find the next or previous occurrence in local time, even when the clocks change.
 
 ### Install with Gradle
 
-Use JDK 21 and Kotlin 2.2.21. This Maven repository is hosted on GitHub Pages. Restrict it to the library coordinate:
+Use JDK 21 and Kotlin 2.2.21. Version 1.1.0 is available from [Maven Central](https://central.sonatype.com/artifact/io.github.ilyasyuskaev/napominalka-repeat/1.1.0).
 
 ```kotlin
 repositories {
     mavenCentral()
-    maven("https://ilyasyuskaev.github.io/Napominalka-Repeat/maven/") {
-        content { includeModule("io.github.ilyasyuskaev", "napominalka-repeat") }
-    }
+
 }
 dependencies {
     implementation("io.github.ilyasyuskaev:napominalka-repeat:1.1.0")
