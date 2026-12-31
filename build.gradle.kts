@@ -62,3 +62,29 @@ publishing {
         url = layout.buildDirectory.dir("stage").get().asFile.toURI()
     } }
 }
+
+// Signing is opt-in. Public CI never reads a developer key.
+if (providers.gradleProperty("centralSigning").orNull == "true") {
+    apply(plugin = "signing")
+    configure<SigningExtension> {
+        useGpgCmd()
+        sign(publishing.publications["repeatJvm"])
+    }
+}
+
+tasks.register<Zip>("centralBundle") {
+    dependsOn("publishRepeatJvmPublicationToStageRepository")
+    val path = "io/github/ilyasyuskaev/napominalka-repeat/$version"
+    from(layout.buildDirectory.dir("stage")) { include("$path/**") }
+    archiveFileName.set("central-$version.zip")
+    destinationDirectory.set(layout.buildDirectory.dir("central"))
+    doFirst {
+        check(providers.gradleProperty("centralSigning").orNull == "true")
+        for (suffix in listOf(".jar", "-sources.jar", "-javadoc.jar", ".pom", ".module")) {
+            val artifact = layout.buildDirectory.file("stage/$path/napominalka-repeat-$version$suffix").get().asFile
+            for (ext in listOf("", ".asc", ".md5", ".sha1")) {
+                check(file(artifact.path + ext).length() > 0) { "Missing ${artifact.name}$ext" }
+            }
+        }
+    }
+}

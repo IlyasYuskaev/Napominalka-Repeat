@@ -14,3 +14,9 @@ Include the factory call, original local anchor, IANA time zone, search instant 
 4. Update the API guide, demo and playground when a rule changes. Open a pull request explaining the calendar behavior and the checks you ran.
 
 Please use English for code, documentation and issues. Contributions to the library, examples and demo are covered by the MIT license. The app gallery remains proprietary.
+
+## Maintainer release checklist
+
+Use a clean checkout of the reviewed commit. Run `gradle clean check publish` to create a local Maven repository under `build/stage`. GitHub Pages serves the public Maven directory after the main branch checks pass.
+
+For Maven Central, verify ownership of `io.github.ilyasyuskaev` in the [Central Portal](https://central.sonatype.com/). Use a local GnuPG signing key with its public key published to a supported keyserver. Run `gradle clean check centralBundle -PcentralSigning=true`. Verify the detached signatures and upload the ZIP in `build/central` through the portal. Review validation results before publishing. Never commit a private key, token or password.

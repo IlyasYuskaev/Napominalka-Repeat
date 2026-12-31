@@ -41,3 +41,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/deploy-pages@v4
+      - name: Verify the public site and compiled library
+        shell: bash
+        run: |
+          set -euo pipefail
+          site=https://ilyasyuskaev.github.io/Napominalka-Repeat
+          curl -fsSL --retry 4 --retry-all-errors "$site/" -o index.html
+          grep -q playground.js index.html
+          curl -fsSL --retry 4 --retry-all-errors "$site/playground.js" -o playground.js
+          node --check playground.js
+          lib="$site/maven/io/github/ilyasyuskaev/napominalka-repeat/1.1.0/napominalka-repeat-1.1.0"
+          curl -fsSL --retry 4 --retry-all-errors "$lib.pom" -o repeat.pom
+          grep -q '<artifactId>napominalka-repeat</artifactId>' repeat.pom
+          curl -fsSL --retry 4 --retry-all-errors "$lib.jar" -o repeat.jar
+          jar tf repeat.jar | grep 'RepeatSchedule.class'
+          sha256sum repeat.jar
